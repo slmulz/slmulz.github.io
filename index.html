@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H2C Heating, Cooling and Plumbing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { margin: 0 !important; }
+    }
+  </style>
+</head>
+<body style="margin:0">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  @keyframes pulse-glow { 0%,100%{box-shadow:0 0 20px rgba(99,102,241,0.3)} 50%{box-shadow:0 0 40px rgba(99,102,241,0.6)} }
+  @keyframes counter { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .float { animation: float 6s ease-in-out infinite; }
+  .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+  .blob1 { position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.15),transparent 70%);border-radius:50%;pointer-events:none; }
+  .blob2 { position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,0.12),transparent 70%);border-radius:50%;pointer-events:none; }
+  .gradient-text { background:linear-gradient(135deg,#818cf8,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+  .glass { background:rgba(255,255,255,0.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.1); }
+  .glass-card { background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);transition:all 0.3s ease; }
+  .glass-card:hover { background:rgba(255,255,255,0.1);border-color:rgba(99,102,241,0.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(99,102,241,0.2); }
+  .faq-content { max-height:0;overflow:hidden;transition:max-height 0.4s ease; }
+  .faq-open .faq-content { max-height:300px; }
+  .faq-open .faq-arrow { transform:rotate(180deg); }
+  .faq-arrow { transition:transform 0.3s ease; }
+  .btn-primary { background:linear-gradient(135deg,#6366f1,#38bdf8);transition:all 0.3s ease; }
+  .btn-primary:hover { opacity:0.9;transform:translateY(-2px);box-shadow:0 12px 30px rgba(99,102,241,0.4); }
+  html { scroll-behavior:smooth; }
+</style>
+
+<div class="bg-[#050510] min-h-screen text-white font-sans" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+
+<!-- STICKY NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 glass" style="backdrop-filter:saturate(180%) blur(20px);background:rgba(5,5,16,0.85);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg btn-primary flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+        </div>
+        <span class="font-bold text-lg tracking-tight">H2C <span class="gradient-text">Pro</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-sm text-white/70 hover:text-white transition-colors">Services</a>
+        <a href="#why" class="text-sm text-white/70 hover:text-white transition-colors">Why Us</a>
+        <a href="#process" class="text-sm text-white/70 hover:text-white transition-colors">Process</a>
+        <a href="#pricing" class="text-sm text-white/70 hover:text-white transition-colors">Plans</a>
+        <a href="#reviews" class="text-sm text-white/70 hover:text-white transition-colors">Reviews</a>
+        <a href="#contact" class="text-sm text-white/70 hover:text-white transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:+18005551234" class="hidden sm:flex items-center gap-2 text-sm text-indigo-300 hover:text-white transition-colors">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+          (800) 555-1234
+        </a>
+        <a href="#contact" class="btn-primary text-white text-sm font-medium px-5 py-2 rounded-full">Get a Quote</a>
+        <button class="md:hidden text-white/70 hover:text-white p-1" onclick="this.closest('nav').querySelector('.mobile-menu').classList.toggle('hidden')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu hidden md:hidden pb-4 pt-2 border-t border-white/10 mt-2">
+      <div class="flex flex-col gap-3">
+        <a href="#services" class="text-sm text-white/70 hover:text-white py-1">Services</a>
+        <a href="#why" class="text-sm text-white/70 hover:text-white py-1">Why Us</a>
+        <a href="#process" class="text-sm text-white/70 hover:text-white py-1">Process</a>
+        <a href="#pricing" class="text-sm text-white/70 hover:text-white py-1">Plans</a>
+        <a href="#reviews" class="text-sm text-white/70 hover:text-white py-1">Reviews</a>
+        <a href="#contact" class="text-sm text-white/70 hover:text-white py-1">Contact</a>
+        <a href="tel:+18005551234" class="text-sm text-indigo-300">(800) 555-1234</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+  <div class="blob1 top-[-100px] left-[-200px]"></div>
+  <div class="blob2 bottom-[-50px] right-[-100px]"></div>
+  <div class="blob1 top-[40%] right-[-150px]" style="background:radial-gradient(circle,rgba(6,182,212,0.12),transparent 70%);width:500px;height:500px;"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 md:py-0">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+      <div class="flex-1 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+          <span class="w-2 h-2 bg-green-400 rounded-full inline-block"></span>
+          <span class="text-xs text-white/70 tracking-wide">Available 24/7 — Emergency Service</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5" style="letter-spacing:-0.5px;line-height:1.08;">
+          Comfort You<br class="hidden sm:block"> Can <span class="gradient-text">Count On</span>
+        </h1>
+        <p class="text-lg text-white/60 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">Expert heating, cooling &amp; plumbing services delivered fast. Licensed technicians, transparent pricing, and a satisfaction guarantee — every time.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+          <a href="#contact" class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-base w-full sm:w-auto text-center pulse-glow">Book Free Inspection →</a>
+          <a href="tel:+18005551234" class="glass border border-white/20 text-white font-medium px-8 py-4 rounded-full text-base w-full sm:w-auto text-center hover:border-indigo-400/50 transition-all">📞 (800) 555-1234</a>
+        </div>
+        <div class="flex flex-wrap gap-4 justify-center lg:justify-start text-xs text-white/50">
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#22c55e" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Licensed &amp; Insured</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#22c55e" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>100% Satisfaction Guarantee</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#22c55e" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>No Hidden Fees</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#22c55e" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Same-Day Service</span>
+        </div>
+      </div>
+      <div class="flex-1 flex justify-center lg:justify-end w-full max-w-lg lg:max-w-none">
+        <div class="relative w-full max-w-md float">
+          <div class="glass rounded-3xl p-1 shadow-2xl" style="box-shadow:0 0 80px rgba(99,102,241,0.2);">
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-900/60 to-cyan-900/40 aspect-[4/3] flex items-center justify-center relative">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg width="180" height="180" viewBox="0 0 200 200" fill="none" opacity="0.15">
+                  <circle cx="100" cy="100" r="90" stroke="white" stroke-width="2"></circle>
+                  <circle cx="100" cy="100" r="60" stroke="white" stroke-width="2"></circle>
+                  <circle cx="100" cy="100" r="30" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="2"></circle>
+                </svg>
+              </div>
+              <div class="relative z-10 text-center p-8">
+                <div class="flex justify-center gap-6 mb-6">
+                  <div class="w-16 h-16 glass rounded-2xl flex items-center justify-center">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 5.477 10 10-4.477 10-10 10z"></path><path d="M12 8v4l3 3"></path><path d="M9 3.5A8.5 8.5 0 0122 12"></path></svg>
+                  </div>
+                  <div class="w-16 h-16 glass rounded-2xl flex items-center justify-center">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><path d="M2 12h20M12 2v20"></path><circle cx="12" cy="12" r="3"></circle><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2"></path></svg>
+                  </div>
+                  <div class="w-16 h-16 glass rounded-2xl flex items-center justify-center">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path><path d="M8 12s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path></svg>
+                  </div>
+                </div>
+                <div class="text-white font-bold text-xl mb-1">H2C Pro Services</div>
+                <div class="text-white/50 text-sm">Heating · Cooling · Plumbing</div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-4 glass rounded-2xl p-3 shadow-lg">
+            <div class="text-xs text-white/60 mb-1">Response Time</div>
+            <div class="text-xl font-bold gradient-text">~2 hrs</div>
+          </div>
+          <div class="absolute -bottom-4 -left-4 glass rounded-2xl p-3 shadow-lg">
+            <div class="text-xs text-white/60 mb-1">Customer Rating</div>
+            <div class="text-xl font-bold text-yellow-400">⭐ 4.9/5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BADGE STRIP -->
+<div class="relative z-10 glass border-t border-b border-white/10 py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap justify-center md:justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <div><div class="font-semibold text-sm">25+ Years</div><div class="text-xs text-white/50">In Business</div></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg></div>
+        <div><div class="font-semibold text-sm">12,000+</div><div class="text-xs text-white/50">Happy Customers</div></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div><div class="font-semibold text-sm">5-Star Rated</div><div class="text-xs text-white/50">Google &amp; Yelp</div></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg></div>
+        <div><div class="font-semibold text-sm">NATE Certified</div><div class="text-xs text-white/50">All Technicians</div></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+        <div><div class="font-semibold text-sm">24/7 Emergency</div><div class="text-xs text-white/50">Always On Call</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="relative py-24">
+  <div class="blob2 top-0 right-0"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3 block">What We Do</span>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.3px;">Complete Home Comfort<br class="hidden sm:block"> <span class="gradient-text">Solutions</span></h2>
+      <p class="text-white/50 max-w-xl mx-auto text-lg">From emergency repairs to seasonal tune-ups, we cover every system in your home with precision and care.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-7">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 flex items-center justify-center mb-5" style="box-shadow:0 0 20px rgba(99,102,241,0.2);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8"><path d="M12 20h-7a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v3"></path><path d="M16 2v4M8 2v4M3 10h11"></path><path d="M18 21a3 3 0 100-6 3 3 0 000 6z"></path><path d="M20.5 20.5l2 2"></path></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-2">Heating Systems</h3>
+        <p class="text-white/50 text-sm leading-relaxed mb-4">Furnace repairs, boiler installation, heat pump maintenance, and full HVAC replacement for any home size.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs glass px-3 py-1 rounded-full text-indigo-300">Furnace Repair</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-indigo-300">Heat Pumps</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-indigo-300">Boilers</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 flex items-center justify-center mb-5" style="box-shadow:0 0 20px rgba(6,182,212,0.2);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"></path><path d="M12 6v4l-2 2"></path><path d="M2 12h4M18 12h4M12 18v4M12 2v4"></path></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-2">Air Conditioning</h3>
+        <p class="text-white/50 text-sm leading-relaxed mb-4">Central AC installation, mini-split systems, seasonal tune-ups, and emergency cooling repairs when you need it most.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs glass px-3 py-1 rounded-full text-cyan-300">AC Installation</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-cyan-300">Mini-Splits</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-cyan-300">Tune-Ups</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="w-14 h-14 rounded-2xl bg-green-500/20 flex items-center justify-center mb-5" style="box-shadow:0 0 20px rgba(52,211,153,0.2);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><path d="M12 22V12"></path><path d="M5 12H2a10 10 0 0020 0h-3"></path><path d="M12 2a4 4 0 00-4 4c0 2 2 4 4 8 2-4 4-6 4-8a4 4 0 00-4-4z"></path></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-2">Plumbing Services</h3>
+        <p class="text-white/50 text-sm leading-relaxed mb-4">Leak detection, pipe repairs, water heater installation, drain cleaning, and full bathroom remodels.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs glass px-3 py-1 rounded-full text-green-300">Leak Detection</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-green-300">Water Heaters</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-green-300">Drain Cleaning</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="w-14 h-14 rounded-2xl bg-yellow-500/20 flex items-center justify-center mb-5" style="box-shadow:0 0 20px rgba(251,191,36,0.2);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"></path></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-2">Indoor Air Quality</h3>
+        <p class="text-white/50 text-sm leading-relaxed mb-4">Air purifiers, humidifiers, dehumidifiers, UV germicidal systems, and duct cleaning for healthier air.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs glass px-3 py-1 rounded-full text-yellow-300">Air Purifiers</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-yellow-300">Duct Cleaning</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-yellow-300">UV Systems</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="w-14 h-14 rounded-2xl bg-red-500/20 flex items-center justify-center mb-5" style="box-shadow:0 0 20px rgba(248,113,113,0.2);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-2">Emergency Repairs</h3>
+        <p class="text-white/50 text-sm leading-relaxed mb-4">Rapid-response 24/7 emergency service for burst pipes, no heat, AC failures — we're there in 2 hours or less.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs glass px-3 py-1 rounded-full text-red-300">24/7 Response</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-red-300">2-Hr Guarantee</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-red-300">All Systems</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center mb-5" style="box-shadow:0 0 20px rgba(168,85,247,0.2);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        </div>
+        <h3 class="font-bold text-xl mb-2">Maintenance Plans</h3>
+        <p class="text-white/50 text-sm leading-relaxed mb-4">Scheduled preventive maintenance keeps your systems running efficiently, saving you money and avoiding breakdowns.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs glass px-3 py-1 rounded-full text-purple-300">Annual Plans</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-purple-300">Priority Service</span>
+          <span class="text-xs glass px-3 py-1 rounded-full text-purple-300">Discounts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS CTA BANNER -->
+<section class="relative py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="glass rounded-3xl p-10 md:p-14" style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(6,182,212,0.1));border:1px solid rgba(99,102,241,0.3);box-shadow:0 0 80px rgba(99,102,241,0.15);">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+        <div class="text-center">
+          <div class="text-4xl lg:text-5xl font-bold gradient-text mb-2">25+</div>
+          <div class="text-white/50 text-sm">Years Experience</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl lg:text-5xl font-bold gradient-text mb-2">12K+</div>
+          <div class="text-white/50 text-sm">Homes Serviced</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl lg:text-5xl font-bold gradient-text mb-2">98%</div>
+          <div class="text-white/50 text-sm">Satisfaction Rate</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl lg:text-5xl font-bold gradient-text mb-2">&lt;2hr</div>
+          <div class="text-white/50 text-sm">Emergency Response</div>
+        </div>
+      </div>
+      <div class="text-center">
+        <h3 class="text-2xl md:text-3xl font-bold mb-3">Ready to experience the H2C difference?</h3>
+        <p class="text-white/50 mb-6 text-base">Schedule your free home comfort assessment today — no obligation, no pressure.</p>
+        <a href="#contact" class="btn-primary inline-block text-white font-semibold px-10 py-4 rounded-full text-base">Get Your Free Inspection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="relative py-24">
+  <div class="blob1 bottom-0 left-[-200px]"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row gap-16 items-center">
+      <div class="flex-1">
+        <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3 block">Why H2C Pro</span>
+        <h2 class="text-3xl md:text-5xl font-bold mb-6" style="letter-spacing:-0.3px;">Not Just Another<br><span class="gradient-text">HVAC Company</span></h2>
+        <p class="text-white/50 text-lg mb-8 leading-relaxed">We built our reputation one satisfied customer at a time. Our difference is felt in every interaction — from the first call to the final follow-up.</p>
+        <div class="flex flex-col gap-5">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center flex-shrink-0 mt-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div><div class="font-semibold mb-1">Upfront, Flat-Rate Pricing</div><div class="text-white/50 text-sm">No surprise bills. You approve the price before we start — guaranteed.</div></div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center flex-shrink-0 mt-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div><div class="font-semibold mb-1">Background-Checked Technicians</div><div class="text-white/50 text-sm">Every tech is fully vetted, uniformed, and treats your home with respect.</div></div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div><div class="font-semibold mb-1">Parts &amp; Labor Warranty</div><div class="text-white/50 text-sm">All repairs covered by our 2-year parts &amp; labor warranty — real peace of mind.</div></div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center flex-shrink-0 mt-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div><div class="font-semibold mb-1">Real-Time Job Tracking</div><div class="text-white/50 text-sm">Get SMS updates and track your technician's ETA from our app.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 grid grid-cols-2 gap-4 w-full max-w-md lg:max-w-none">
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-3xl font-bold text-indigo-400 mb-2">A+</div>
+          <div class="text-sm text-white/50">BBB Rating</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-3xl font-bold text-cyan-400 mb-2">NATE</div>
+          <div class="text-sm text-white/50">Certified Techs</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-3xl font-bold text-green-400 mb-2">EPA</div>
+          <div class="text-sm text-white/50">608 Certified</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-3xl font-bold text-yellow-400 mb-2">⭐4.9</div>
+          <div class="text-sm text-white/50">1,200+ Reviews</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 col-span-2 text-center" style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(6,182,212,0.15));">
+          <div class="text-2xl font-bold mb-1">🏆 Best of 2025</div>
+          <div class="text-sm text-white/50">Awarded by Local Home Services Directory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="relative py-24">
+  <div class="blob2 top-10 right-[-100px]"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3 block">How It Works</span>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.3px;">Service in <span class="gradient-text">4 Simple Steps</span></h2>
+      <p class="text-white/50 max-w-xl mx-auto text-lg">We've streamlined our process so you get fast, quality service without any hassle.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+      <div class="hidden lg:block absolute top-12 left-[calc(12.5%+40px)] right-[calc(12.5%+40px)] h-px" style="background:linear-gradient(90deg,#6366f1,#38bdf8);opacity:0.4;"></div>
+      <div class="glass-card rounded-2xl p-7 text-center relative">
+        <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center mx-auto mb-5 text-white font-bold text-2xl">1</div>
+        <h3 class="font-bold text-lg mb-2">Book Online</h3>
+        <p class="text-white/50 text-sm">Fill out our quick form or call us. Pick a time that works for you — same-day often available.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-7 text-center relative">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 text-white font-bold text-2xl" style="background:linear-gradient(135deg,#38bdf8,#34d399);">2</div>
+        <h3 class="font-bold text-lg mb-2">Tech Dispatched</h3>
+        <p class="text-white/50 text-sm">A certified technician arrives on time. You'll get a text with their name, photo, and live ETA.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-7 text-center relative">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 text-white font-bold text-2xl" style="background:linear-gradient(135deg,#34d399,#a3e635);">3</div>
+        <h3 class="font-bold text-lg mb-2">Diagnosis &amp; Quote</h3>
+        <p class="text-white/50 text-sm">We diagnose the issue and present a flat-rate quote. You approve it before any work begins — no surprises.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-7 text-center relative">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 text-white font-bold text-2xl" style="background:linear-gradient(135deg,#a78bfa,#f472b6);">4</div>
+        <h3 class="font-bold text-lg mb-2">Problem Solved</h3>
+        <p class="text-white/50 text-sm">Work completed, area cleaned up. Satisfaction guaranteed — if you're not happy, we'll make it right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="relative py-24">
+  <div class="blob1 top-[-100px] right-[-100px]" style="background:radial-gradient(circle,rgba(168,85,247,0.12),transparent 70%);"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3 block">Service Plans</span>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.3px;">Maintenance Plans That <span class="gradient-text">Pay For Themselves</span></h2>
+      <p class="text-white/50 max-w-xl mx-auto text-lg">Save money, avoid breakdowns, and get priority service with one of our protection plans.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-8">
+        <div class="mb-6">
+          <div class="text-sm text-white/50 uppercase tracking-widest mb-2">Essential</div>
+          <div class="flex items-end gap-1 mb-1"><span class="text-4xl font-bold">$9</span><span class="text-white/50 mb-1">/mo</span></div>
+          <div class="text-white/40 text-sm">Billed annually at $108/yr</div>
+        </div>
+        <div class="flex flex-col gap-3 mb-8 text-sm">
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#6366f1" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>1 Annual Tune-Up</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#6366f1" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Filter Replacement</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#6366f1" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>10% Repair Discount</div>
+          <div class="flex items-center gap-2 text-white/30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff30" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>Priority Scheduling</div>
+          <div class="flex items-center gap-2 text-white/30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff30" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>Emergency Priority</div>
+        </div>
+        <a href="#contact" class="block text-center glass border border-white/20 text-white font-medium py-3 rounded-full hover:border-indigo-400/50 transition-all text-sm">Get Started</a>
+      </div>
+      <div class="rounded-2xl p-8 relative" style="background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(6,182,212,0.15));border:1px solid rgba(99,102,241,0.5);box-shadow:0 0 60px rgba(99,102,241,0.2);">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 btn-primary text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-lg">MOST POPULAR</div>
+        <div class="mb-6 mt-2">
+          <div class="text-sm text-indigo-300 uppercase tracking-widest mb-2">Comfort Plus</div>
+          <div class="flex items-end gap-1 mb-1"><span class="text-4xl font-bold">$19</span><span class="text-white/50 mb-1">/mo</span></div>
+          <div class="text-white/40 text-sm">Billed annually at $228/yr</div>
+        </div>
+        <div class="flex flex-col gap-3 mb-8 text-sm">
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>2 Annual Tune-Ups</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Filter Replacements</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>15% Repair Discount</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Priority Scheduling</div>
+          <div class="flex items-center gap-2 text-white/30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff30" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>Emergency Priority</div>
+        </div>
+        <a href="#contact" class="block text-center btn-primary text-white font-semibold py-3 rounded-full text-sm">Get Started</a>
+      </div>
+      <div class="glass-card rounded-2xl p-8">
+        <div class="mb-6">
+          <div class="text-sm text-white/50 uppercase tracking-widest mb-2">Ultimate</div>
+          <div class="flex items-end gap-1 mb-1"><span class="text-4xl font-bold">$35</span><span class="text-white/50 mb-1">/mo</span></div>
+          <div class="text-white/40 text-sm">Billed annually at $420/yr</div>
+        </div>
+        <div class="flex flex-col gap-3 mb-8 text-sm">
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#34d399" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Unlimited Tune-Ups</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#34d399" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>All Filters Included</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#34d399" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>20% Repair Discount</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#34d399" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Priority Scheduling</div>
+          <div class="flex items-center gap-2 text-white/70"><svg width="16" height="16" viewBox="0 0 24 24" fill="#34d399" stroke="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>24/7 Emergency Priority</div>
+        </div>
+        <a href="#contact" class="block text-center glass border border-white/20 text-white font-medium py-3 rounded-full hover:border-green-400/50 transition-all text-sm">Get Started</a>
+      </div>
+    </div>
+    <p class="text-center text-white/30 text-xs mt-6">All plans include our 100% satisfaction guarantee. Cancel anytime.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="relative py-24">
+  <div class="blob2 bottom-0 left-0"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3 block">Testimonials</span>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.3px;">Real Customers, <span class="gradient-text">Real Results</span></h2>
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</span>
+        <span class="text-white/50 text-sm">4.9 average from 1,200+ reviews</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-7">
+        <div class="text-yellow-400 text-base mb-4">⭐⭐⭐⭐⭐</div>
+        <p class="text-white/70 text-sm leading-relaxed mb-6">"Our furnace died on the coldest night in January. H2C had a technician at our door within 90 minutes. He diagnosed the problem, gave us a flat quote, and had the heat back on before bedtime. Absolutely incredible service."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-indigo-500/30 flex items-center justify-center font-bold text-sm">MR</div>
+          <div><div class="font-semibold text-sm">Michael R.</div><div class="text-white/40 text-xs">Homeowner · Chicago, IL</div></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="text-yellow-400 text-base mb-4">⭐⭐⭐⭐⭐</div>
+        <p class="text-white/70 text-sm leading-relaxed mb-6">"I signed up for the Comfort Plus plan and it's already paid for itself twice over. They caught a slow refrigerant leak before it became a $3,000 problem. The technician was professional, explained everything, and cleaned up perfectly."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-cyan-500/30 flex items-center justify-center font-bold text-sm">SL</div>
+          <div><div class="font-semibold text-sm">Sarah L.</div><div class="text-white/40 text-xs">Homeowner · Naperville, IL</div></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="text-yellow-400 text-base mb-4">⭐⭐⭐⭐⭐</div>
+        <p class="text-white/70 text-sm leading-relaxed mb-6">"H2C replaced our entire HVAC system and replumbed our bathrooms during a major renovation. They coordinated flawlessly with our contractor, stayed on schedule, and the quality of work is outstanding. Highly recommend!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-green-500/30 flex items-center justify-center font-bold text-sm">DT</div>
+          <div><div class="font-semibold text-sm">David T.</div><div class="text-white/40 text-xs">Homeowner · Evanston, IL</div></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="text-yellow-400 text-base mb-4">⭐⭐⭐⭐⭐</div>
+        <p class="text-white/70 text-sm leading-relaxed mb-6">"After dealing with three other companies who couldn't find our leak, H2C's tech used thermal imaging and found it in 20 minutes. Fixed same day. The real-time tracking feature is so convenient — I knew exactly when he'd arrive."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-yellow-500/30 flex items-center justify-center font-bold text-sm">JW</div>
+          <div><div class="font-semibold text-sm">Jennifer W.</div><div class="text-white/40 text-xs">Homeowner · Oak Park, IL</div></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="text-yellow-400 text-base mb-4">⭐⭐⭐⭐⭐</div>
+        <p class="text-white/70 text-sm leading-relaxed mb-6">"I run a small restaurant and needed our commercial HVAC serviced urgently. H2C came the same morning I called, got us back up within 3 hours. Pricing was transparent and fair. They're now our go-to for all maintenance."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-red-500/30 flex items-center justify-center font-bold text-sm">RC</div>
+          <div><div class="font-semibold text-sm">Robert C.</div><div class="text-white/40 text-xs">Business Owner · Chicago, IL</div></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-7">
+        <div class="text-yellow-400 text-base mb-4">⭐⭐⭐⭐⭐</div>
+        <p class="text-white/70 text-sm leading-relaxed mb-6">"Best decision I made this year was joining the Ultimate plan. Peace of mind is priceless. They service everything on schedule, send reminders, and the 24/7 emergency line actually connects to a real person. Amazing team."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-purple-500/30 flex items-center justify-center font-bold text-sm">AM</div>
+          <div><div class="font-semibold text-sm">Amanda M.</div><div class="text-white/40 text-xs">Homeowner · Skokie, IL</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="relative py-24">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3 block">FAQ</span>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4" style="letter-spacing:-0.3px;">Common <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="flex flex-col gap-4" id="faqContainer">
+      <div class="faq-item glass-card rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-6"><span class="font-semibold text-base">How quickly can you respond to an emergency?</span><svg class="faq-arrow w-5 h-5 text-indigo-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        <div class="faq-content px-6"><p class="text-white/50 text-sm leading-relaxed pb-6">We guarantee arrival within 2 hours for emergency calls, 24/7/365. Our dispatch team is always staffed, and we have technicians strategically positioned across the service area for fastest response times.</p></div>
+      </div>
+      <div class="faq-item glass-card rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-6"><span class="font-semibold text-base">Do you offer financing for large repairs or replacements?</span><svg class="faq-arrow w-5 h-5 text-indigo-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        <div class="faq-content px-6"><p class="text-white/50 text-sm leading-relaxed pb-6">Yes! We offer 0% financing for 12 months on approved credit for system replacements and major repairs over $500. Same-day approval with no hard credit pull to check eligibility. Ask your technician for details.</p></div>
+      </div>
+      <div class="faq-item glass-card rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-6"><span class="font-semibold text-base">What does your satisfaction guarantee cover?</span><svg class="faq-arrow w-5 h-5 text-indigo-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        <div class="faq-content px-6"><p class="text-white/50 text-sm leading-relaxed pb-6">If you're not 100% satisfied with our work, we'll return to fix the issue at no charge. If we still can't resolve it, we refund the labor cost in full. Our 2-year parts and labor warranty applies to all repairs performed by our technicians.</p></div>
+      </div>
+      <div class="faq-item glass-card rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-6"><span class="font-semibold text-base">Can I cancel my maintenance plan at any time?</span><svg class="faq-arrow w-5 h-5 text-indigo-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        <div class="faq-content px-6"><p class="text-white/50 text-sm leading-relaxed pb-6">Yes, all plans are month-to-month with no long-term contracts. You can cancel anytime with no cancellation fees. Annual billing options offer a discount but we also offer monthly billing for maximum flexibility.</p></div>
+      </div>
+      <div class="faq-item glass-card rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-6"><span class="font-semibold text-base">Are your technicians background checked and licensed?</span><svg class="faq-arrow w-5 h-5 text-indigo-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        <div class="faq-content px-6"><p class="text-white/50 text-sm leading-relaxed pb-6">Absolutely. Every H2C technician undergoes a comprehensive background check, drug screening, and reference verification before hire. All techs hold current state HVAC/plumbing licenses and NATE certification. We also carry full liability insurance and workers' compensation.</p></div>
+      </div>
+      <div class="faq-item glass-card rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-6"><span class="font-semibold text-base">How do I know if I need a repair or full replacement?</span><svg class="faq-arrow w-5 h-5 text-indigo-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+        <div class="faq-content px-6"><p class="text-white/50 text-sm leading-relaxed pb-6">Our diagnostic process includes a comprehensive system assessment using the "5000 Rule" — if the repair cost × the system's age exceeds $5,000, replacement is usually the smarter investment. We always present both options with honest recommendations, and we never push unnecessary replacements.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="relative py-24">
+  <div class="blob1 bottom-[-100px] right-[-100px]" style="background:radial-gradient(circle,rgba(6,182,212,0.12),transparent 70%);"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+      <div class="flex-1">
+        <span class="text-indigo-400 text-sm font-semibold tracking-widest uppercase mb-3 block">Get In Touch</span>
+        <h2 class="text-3xl md:text-5xl font-bold mb-5" style="letter-spacing:-0.3px;">Book Your <span class="gradient-text">Free Inspection</span></h2>
+        <p class="text-white/50 text-lg mb-8 leading-relaxed">Fill out the form and our team will contact you within 30 minutes during business hours. No pressure, no obligation.</p>
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center flex-shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg></div>
+            <div><div class="font-semibold">(800) 555-1234</div><div class="text-white/40 text-sm">Available 24/7 for emergencies</div></div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center flex-shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+            <div><div class="font-semibold">hello@h2cpro.com</div><div class="text-white/40 text-sm">We respond within 1 business hour</div></div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 00-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 00-8-8z"></path></svg></div>
+            <div><div class="font-semibold">Greater Chicago Area</div><div class="text-white/40 text-sm">Serving 50+ communities since 2000</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 w-full">
+        <div class="glass rounded-3xl p-8 md:p-10" style="border:1px solid rgba(99,102,241,0.2);">
+          <form onsubmit="handleSubmit(event)" novalidate="">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="text-xs text-white/50 mb-2 block uppercase tracking-wide">First Name *</label>
+                <input type="text" required="" placeholder="John" class="w-full glass rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-indigo-400/60 transition-all" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
+              </div>
+              <div>
+                <label class="text-xs text-white/50 mb-2 block uppercase tracking-wide">Last Name *</label>
+                <input type="text" required="" placeholder="Smith" class="w-full glass rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-indigo-400/60 transition-all" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
+              </div>
+            </div>
+            <div class="mb-5">
+              <label class="text-xs text-white/50 mb-2 block uppercase tracking-wide">Email Address *</label>
+              <input type="email" required="" placeholder="john@email.com" class="w-full glass rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-indigo-400/60 transition-all" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
+            </div>
+            <div class="mb-5">
+              <label class="text-xs text-white/50 mb-2 block uppercase tracking-wide">Phone Number *</label>
+              <input type="tel" required="" placeholder="(312) 555-0000" class="w-full glass rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-indigo-400/60 transition-all" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
+            </div>
+            <div class="mb-5">
+              <label class="text-xs text-white/50 mb-2 block uppercase tracking-wide">Service Needed</label>
+              <select class="w-full rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition-all appearance-none" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);">
+                <option value="" class="bg-gray-900">Select a service...</option>
+                <option value="heating" class="bg-gray-900">Heating Repair / Installation</option>
+                <option value="cooling" class="bg-gray-900">Air Conditioning Repair / Installation</option>
+                <option value="plumbing" class="bg-gray-900">Plumbing Service</option>
+                <option value="emergency" class="bg-gray-900">Emergency Service</option>
+                <option value="maintenance" class="bg-gray-900">Maintenance Plan</option>
+                <option value="other" class="bg-gray-900">Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="mb-6">
+              <label class="text-xs text-white/50 mb-2 block uppercase tracking-wide">Message</label>
+              <textarea rows="3" placeholder="Briefly describe your issue or question..." class="w-full glass rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-indigo-400/60 transition-all resize-none" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full text-white font-semibold py-4 rounded-full text-base">Send My Request →</button>
+            <p class="text-center text-white/30 text-xs mt-4">🔒 Your info is private and never shared. We'll contact you within 30 minutes.</p>
+          </form>
+          <div id="successMsg" class="hidden text-center py-8">
+            <div class="text-5xl mb-4">🎉</div>
+            <h3 class="text-xl font-bold mb-2 gradient-text">Request Received!</h3>
+            <p class="text-white/50 text-sm">We'll be in touch within 30 minutes. Check your email for confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative border-t border-white/10 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg btn-primary flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+          </div>
+          <span class="font-bold text-lg">H2C <span class="gradient-text">Pro</span></span>
+        </div>
+        <p class="text-white/40 text-sm leading-relaxed mb-5">Expert heating, cooling &amp; plumbing for the greater Chicago area. Licensed, insured, and always here when you need us.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center hover:border-indigo-400/50 transition-all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-white/50"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+          </a>
+          <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center hover:border-indigo-400/50 transition-all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-white/50"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+          </a>
+          <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center hover:border-indigo-400/50 transition-all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-white/50"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-5 uppercase tracking-widest text-white/60">Services</h4>
+        <ul class="flex flex-col gap-2.5 text-sm text-white/40">
+          <li><a href="#services" class="hover:text-white transition-colors">Heating Systems</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Air Conditioning</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Plumbing</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Indoor Air Quality</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Emergency Service</a></li>
+          <li><a href="#pricing" class="hover:text-white transition-colors">Maintenance Plans</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-5 uppercase tracking-widest text-white/60">Company</h4>
+        <ul class="flex flex-col gap-2.5 text-sm text-white/40">
+          <li><a href="#" class="hover:text-white transition-colors">About H2C</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Our Team</a></li>
+          <li><a href="#why" class="hover:text-white transition-colors">Certifications</a></li>
+          <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+          <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-5 uppercase tracking-widest text-white/60">Contact</h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/40">
+          <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 flex-shrink-0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>(800) 555-1234</li>
+          <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 flex-shrink-0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>hello@h2cpro.com</li>
+          <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 flex-shrink-0"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 00-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 00-8-8z"></path></svg>Greater Chicago Area, IL</li>
+          <li class="flex items-start gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Mon–Fri 7am–8pm<br>Sat–Sun 8am–6pm<br>Emergency: 24/7</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/30">
+      <span>© 2026 H2C Heating, Cooling &amp; Plumbing. All rights reserved.</span>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const isOpen = el.classList.contains('faq-open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('faq-open'));
+  if (!isOpen) el.classList.add('faq-open');
+}
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  form.style.display = 'none';
+  document.getElementById('successMsg').classList.remove('hidden');
+}
+</script>
+</div>
+</body>
+</html>
